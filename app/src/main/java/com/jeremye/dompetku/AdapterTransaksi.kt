@@ -1,12 +1,16 @@
 package com.jeremye.dompetku
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.jeremye.dompetku.databinding.ItemTransaksiBinding
 
-class AdapterTransaksi(private val listTransaksi: ArrayList<dcTransaksi>) :
-    RecyclerView.Adapter<AdapterTransaksi.ListViewHolder>() {
+class AdapterTransaksi(
+    private val listTransaksi: ArrayList<dcTransaksi>,
+    private val tampilkanTombol: Boolean = true
+) : RecyclerView.Adapter<AdapterTransaksi.ListViewHolder>() {
 
     private lateinit var onItemClickCallback: OnItemClickCallback
 
@@ -37,13 +41,28 @@ class AdapterTransaksi(private val listTransaksi: ArrayList<dcTransaksi>) :
         position: Int
     ) {
         val transaksi = listTransaksi[position]
+        val context = holder.itemView.context
 
         holder.binding.tvJenisTransaksi.text = "[${transaksi.jenis}]"
         holder.binding.tvKategoriTransaksi.text = transaksi.kategori
-        holder.binding.tvNominalTransaksi.text = "Rp ${transaksi.nominal}"
         holder.binding.tvTanggalTransaksi.text = transaksi.tanggal
         holder.binding.tvKeteranganTransaksi.text =
             if (transaksi.keterangan.isEmpty()) "-" else transaksi.keterangan
+
+        if (transaksi.jenis == "Income") {
+            val warnaIncome = ContextCompat.getColor(context, R.color.electric_blue)
+            holder.binding.tvNominalTransaksi.text = "+ Rp ${transaksi.nominal}"
+            holder.binding.tvNominalTransaksi.setTextColor(warnaIncome)
+            holder.binding.tvJenisTransaksi.setTextColor(warnaIncome)
+        } else {
+            val warnaExpense = ContextCompat.getColor(context, R.color.plum_pink)
+            holder.binding.tvNominalTransaksi.text = "- Rp ${transaksi.nominal}"
+            holder.binding.tvNominalTransaksi.setTextColor(warnaExpense)
+            holder.binding.tvJenisTransaksi.setTextColor(warnaExpense)
+        }
+
+        holder.binding.layoutTombol.visibility =
+            if (tampilkanTombol) View.VISIBLE else View.GONE
 
         holder.itemView.setOnClickListener {
             val currentPosition = holder.bindingAdapterPosition

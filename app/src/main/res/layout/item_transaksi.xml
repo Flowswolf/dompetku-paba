@@ -2,6 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_card_item"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="12dp">
@@ -17,6 +19,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="[Income]"
+            android:textColor="@color/electric_blue"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -26,6 +29,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="Kategori"
+            android:textColor="@color/text_dark"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -35,6 +39,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="Rp 0"
+            android:textColor="@color/electric_blue"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -44,7 +49,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="01/01/2026"
-            android:textSize="13sp" />
+            android:textColor="@color/text_muted"
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/tvKeteranganTransaksi"
@@ -52,20 +58,32 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:text="Keterangan"
-            android:textSize="13sp" />
+            android:textColor="@color/text_muted"
+            android:textSize="12sp" />
     </LinearLayout>
 
-    <Button
-        android:id="@+id/btnEdit"
+    <LinearLayout
+        android:id="@+id/layoutTombol"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="6dp"
-        android:text="Ubah" />
+        android:orientation="horizontal">
 
-    <Button
-        android:id="@+id/btnHapus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hapus" />
+        <Button
+            android:id="@+id/btnEdit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="@color/electric_blue"
+            android:text="Ubah"
+            android:textColor="@color/white" />
+
+        <Button
+            android:id="@+id/btnHapus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/plum_pink"
+            android:text="Hapus"
+            android:textColor="@color/white" />
+    </LinearLayout>
 
 </LinearLayout>
