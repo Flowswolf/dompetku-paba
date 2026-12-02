@@ -43,6 +43,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.btnMenuExpense.setOnClickListener {
+            startActivity(Intent(this, ExpenseActivity::class.java))
         }
     }
 }
