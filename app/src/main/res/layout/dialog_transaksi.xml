@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Kategori:"
+        android:textStyle="bold" />
+
+    <Spinner
+        android:id="@+id/spKategoriTransaksi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="12dp" />
+
+    <EditText
+        android:id="@+id/etNominalTransaksi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:hint="Nominal"
+        android:inputType="number" />
+
+    <EditText
+        android:id="@+id/etTanggalTransaksi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:hint="Tanggal (dd/MM/yyyy)"
+        android:inputType="date" />
+
+    <EditText
+        android:id="@+id/etKeteranganTransaksi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Keterangan (opsional)"
+        android:inputType="textCapSentences" />
+
+</LinearLayout>

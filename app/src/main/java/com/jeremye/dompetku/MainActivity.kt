@@ -45,5 +45,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnMenuExpense.setOnClickListener {
             startActivity(Intent(this, ExpenseActivity::class.java))
         }
+
+        binding.btnMenuTransaksi.setOnClickListener {
+            startActivity(Intent(this, TransaksiActivity::class.java))
+        }
     }
 }
