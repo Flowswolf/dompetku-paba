@@ -53,5 +53,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnMenuSaldo.setOnClickListener {
             startActivity(Intent(this, SaldoActivity::class.java))
         }
+
+        binding.btnMenuLaporan.setOnClickListener {
+            startActivity(Intent(this, LaporanActivity::class.java))
+        }
     }
 }
